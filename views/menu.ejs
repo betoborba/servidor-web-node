@@ -1,0 +1,10 @@
+<h1>Nosso Menu</h1>
+<ol> 
+    <% for (let item of menuItem) { %> 
+    <li>
+        <strong><%= item.name %></strong>
+        <span> <%= item.description %></span>
+        <span><%= item.cost %></span>
+    </li>
+    <% }%>
+</ol>

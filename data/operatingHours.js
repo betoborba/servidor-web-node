@@ -1,6 +1,4 @@
-export default [ 
-    
-    {
+export default {
 
     defaultHours: {
         aberto: 11,
@@ -16,5 +14,4 @@ export default [
         aberto: 12,
         fechado: 20,
     },
-}
-];
+};

@@ -1,0 +1,25 @@
+<h1>Nossos horários</h1>
+
+<% for (let day of days) { %>
+
+    <% const hoursObj = operatingHours[day] || operatingHours['defaultHours']; %>
+
+    <section style="display: inline-flex; flex-direction: column; padding: 5px;">
+        <h2><%= day.toUpperCase() %></h2>
+
+        <div>
+            <% if (hoursObj.aberto) { %>
+
+                <p>Aberto: <%= hoursObj.aberto %></p>
+                <p>Fechado: <%= hoursObj.fechado %></p>
+
+            <% } else { %>
+
+                <p>FECHADO</p>
+
+            <% } %>
+            
+        </div>
+    </section>
+
+<% } %>
