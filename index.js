@@ -6,6 +6,7 @@ import { join } from "path"
 
 import operatingHours from "./data/operatingHours.js";
 import menuItem from "./data/menuItem.js";
+import about from "./data/about.js";
 
 const app = Fastify();  // cria uma instancia do fastify, que age como um servidor web
 const port = 3000; // define a porta que será executada o padrão é 3000
@@ -46,7 +47,11 @@ app.get("/hours", (req, reply) => {
     reply.view("views/hours.ejs", { operatingHours, days});
 });
 
+ 
 
+app.get("/about", (req, reply) => {
+    reply.view("views/about.ejs", { about });
+});
  
 
 await app.listen({port}); // inicia o servidor e vincula a porta deifina 
