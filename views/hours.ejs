@@ -1,11 +1,50 @@
+<style>
+    .dia-atual {
+        background-color: red;
+        color: white;
+        border-radius: 8px;
+    }
+
+    .red {
+        color: blue;
+        font-weight: bold;
+    }
+</style>
+
 <h1>Nossos horários</h1>
+
+<link rel="stylesheet" href="/stylesheets/style.css">
+
+<% const dataDia = () => { 
+
+  
+  const hoje = new Date();
+
+  return hoje.toLocaleDateString('pt-BR', {
+    weekday: 'long'
+  });
+
+};
+    const diaAtual = dataDia();
+%>
 
 <% for (let day of days) { %>
 
     <% const hoursObj = operatingHours[day] || operatingHours['defaultHours']; %>
+    
+    <section
+        class="<%= diaAtual === day || diaAtual === day + '-feira' ? 'dia-atual' : '' %>"
+        style="display: inline-flex; flex-direction: column; padding: 5px;"
+        >
 
-    <section style="display: inline-flex; flex-direction: column; padding: 5px;">
+        
+        
         <h2><%= day.toUpperCase() %></h2>
+
+        <% if (diaAtual === day || diaAtual === day + '-feira') { %>
+            <p class="red">Hoje</p>
+
+        <% } %>
 
         <div>
             <% if (hoursObj.aberto) { %>
@@ -21,5 +60,7 @@
             
         </div>
     </section>
-
+    
 <% } %>
+
+<a href="http://localhost:3000" target="_self" class="uitk-link uitk-link-align-left uitk-link-layout-inline uitk-link-medium" role="link">Voltar para Home</a>

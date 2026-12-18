@@ -3,6 +3,7 @@ import ejs from "ejs"; // importa o templete EJS e o pluguin de visualização d
 import fastifyView from "@fastify/view";
 import fastifyStatic from "@fastify/static" // importa o plugin para fornecer arquivos estáticos como CSS
 import { join } from "path"
+import path from "node:path";
 
 import operatingHours from "./data/operatingHours.js";
 import menuItem from "./data/menuItem.js";

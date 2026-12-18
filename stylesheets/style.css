@@ -1,0 +1,10 @@
+.dia-atual {
+    background-color: #fff0f0;
+    border: 1px solid red;
+    border-radius: 8px;
+}
+
+.red {
+    color: red;
+    font-weight: bold;
+}
